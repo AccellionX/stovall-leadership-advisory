@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0b1f33;
+  --navy-deep: #061525;
+  --navy-mid: #16324a;
+  --navy-soft: #243f57;
+  --ivory: #f6f1e8;
+  --ivory-warm: #ebe3d4;
+  --bronze: #9a7b4f;
+  --bronze-light: #c4a574;
+  --slate: #5c6b7a;
+  --ink: #14212b;
+  --line: rgba(11, 31, 51, 0.12);
+  --line-light: rgba(246, 241, 232, 0.16);
+  --background: var(--ivory);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-mid: var(--navy-mid);
+  --color-navy-soft: var(--navy-soft);
+  --color-ivory: var(--ivory);
+  --color-ivory-warm: var(--ivory-warm);
+  --color-bronze: var(--bronze);
+  --color-bronze-light: var(--bronze-light);
+  --color-slate: var(--slate);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-instrument);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--bronze) 35%, transparent);
+  color: var(--navy-deep);
+}
+
+.editorial-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--line);
+}
+
+.editorial-rule-light {
+  height: 1px;
+  width: 100%;
+  background: var(--line-light);
+}
+
+.texture-ivory {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(154, 123, 79, 0.06), transparent 42%),
+    radial-gradient(ellipse at 88% 20%, rgba(11, 31, 51, 0.04), transparent 45%),
+    linear-gradient(180deg, rgba(235, 227, 212, 0.35), transparent 28%);
+}
+
+.texture-navy {
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(ellipse at 80% 10%, rgba(196, 165, 116, 0.12), transparent 40%),
+    radial-gradient(ellipse at 10% 90%, rgba(255, 255, 255, 0.04), transparent 35%),
+    linear-gradient(160deg, var(--navy-deep), var(--navy) 55%, var(--navy-mid));
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--bronze);
+  background: #fff;
+}
+
+.input-field::placeholder {
+  color: color-mix(in srgb, var(--slate) 75%, transparent);
+}
